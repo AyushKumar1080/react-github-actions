@@ -18,6 +18,14 @@ jobs:
 
       - name: run ESLint in app
         run: npm run lint
-        
+
       - name: make react build
         run: npm run build
+
+      - name: create artifacts
+        uses: actions/upload-artifact@v5
+        with:
+          name: react build
+          path: dist/
+          retention-days: 7
+
